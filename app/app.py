@@ -256,6 +256,18 @@ def order_detail(order_id):
     )
     return render_template_string(LAYOUT, title=f"Order #{order['id']}", error=None, body=body)
 
+@app.route("/orders/<int:order_id>/status", methods=["POST"])
+@login_required
+def update_order_status(order_id):
+    # Intentional Task 2 baseline: checks login only (no role or branch check).
+    new_status = request.form.get("status", "preparing").strip()
+    db = get_db()
+    order = db.execute("SELECT id, branch_id, status FROM orders WHERE id = ?", (order_id,)).fetchone()
+    if not order:
+        return "Not found", 404
+    db.execute("UPDATE orders SET status = ? WHERE id = ?", (new_status, order_id))
+    db.commit()
+    return f"Updated order #{order_id} (branch {order['branch_id']}) to {new_status}\n", 200
 
 @app.route("/staff")
 @roles_required("owner", "branch_manager", "barista")

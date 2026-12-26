@@ -1,0 +1,48 @@
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.0
+Date: Sat, 26 Dec 2026 05:44:24 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1564
+Vary: Cookie
+Connection: close
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login | Brew & Bean Cafe Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    nav { display: flex; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #ccc; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .notice { background: #fff8e6; border: 1px solid #d4a017; padding: 0.6rem 0.9rem; margin-bottom: 1rem; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid #ddd; padding: 0.45rem 0.6rem; text-align: left; }
+    form { display: flex; flex-direction: column; gap: 0.6rem; max-width: 380px; }
+    input, select, button { padding: 0.45rem; font-size: 1rem; }
+    .err { color: #a61b1b; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="notice">
+    <strong>Isolated Lab Notice:</strong> Localhost-only staging portal (<code>127.0.0.1:5000</code>) with synthetic sample data only. No real customers or production systems.
+  </div>
+  <nav>
+    <a href="/menu">Menu</a>
+    <a href="/orders">Orders</a>
+    <a href="/staff">Staff Portal</a>
+    
+      <a href="/login">Login</a>
+    
+  </nav>
+  <p class="err">Invalid sample credentials.</p>
+  
+    <h1>Login</h1>
+    <form method="post">
+      <label>Username <input name="username" required></label>
+      <label>Password <input type="password" name="password" required></label>
+      <button type="submit">Sign In</button>
+    </form>
+    
+</body>
+</html>

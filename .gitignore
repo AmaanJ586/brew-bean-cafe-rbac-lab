@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 app/cafe_lab.db
 .env
+cookies*.txt
+*.temp
